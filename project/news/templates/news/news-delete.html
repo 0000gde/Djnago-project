@@ -1,0 +1,17 @@
+{% extends 'main/layout.html' %}
+
+{% block title %} Удаление стать {% endblock %}
+
+{% block content %}
+    <div class="features">
+      <h1>Удаление новости</h1>
+    
+    <form method="post">
+        {% csrf_token %}
+        <p>Вы уверены, что хотите удалить "{{ object.title }}"?</p>
+        
+        <button type="submit" class="btn btn-danger">Да, удалить</button>
+        <a href="{% url 'news-detail' object.id %}" class="btn btn-secondary">Отмена</a>
+    </form>
+    </div>
+{% endblock %}
